@@ -43,11 +43,16 @@ Current sprint status is tracked in [PROGRESS.md](PROGRESS.md):
   - `core/overlap.py` — Exact $O(n^2 \cdot L)$ directed suffix-prefix overlap matrix builder (`MIN_OVERLAP = 8`).
   - `algos/greedy.py` — Global Greedy reconstruction with Union-Find cycle prevention.
   - `tests/test_sprint1.py` — Unit and end-to-end tests verifying 5- and 10-fragment reconstruction, overlap matrix correctness, disconnected chains, noise tolerance, and registry behavior.
-- **Planned (Sprints 2 & 3):**
+- - **Implemented (Adeenah's deliverables):**
+  - `dashboard/app.py` , Streamlit dashboard with synthetic instance generation, file upload, algorithm execution, performance graphs, comparison table, and overlap matrix.
+  - `report/00_main.md` , Main project report.
+  - `report/04_dashboard.md` , Dashboard implementation and documentation.
+  - `Adeenah_Project_Presentation.pptx` , Project presentation slides.
+- **Still Planned:**
   - Exact algorithms: `algos/brute_force.py`, `algos/dp.py` (Held-Karp), `algos/branch_bound.py`.
   - Graph-Based heuristic (`algos/graph_based.py`: nearest-neighbor walk + 2-opt segment reversal).
   - Multi-seed benchmark runner (`core/benchmark.py` -> `results/results.csv`).
-  - Sample varied datasets (`data/`), Streamlit visualization dashboard (`dashboard/app.py`), report sections (`report/`), and presentation slides.
+  - Sample varied datasets (`data/`).
 
 > **Note:** Until teammate modules are merged, `registry.py` automatically supplies stand-in implementations labeled `(demo)` so independent development and testing never block.
 
