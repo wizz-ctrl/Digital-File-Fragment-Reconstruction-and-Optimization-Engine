@@ -37,6 +37,8 @@ The Brute Force cost follows from \(n!\) orderings, each scored with \(O(n)\) ad
 
 Every row was solved by all three exact algorithms and produced one identical optimal total overlap. The measurements show the analytical gaps in practice: at \(n = 10\) Brute Force examines 3,628,800 permutations, the dynamic program needs 5,120 states, and Branch and Bound expands as few as 12 nodes before the bound prunes the rest. The Branch and Bound columns also show that its pruning is instance dependent: most instances collapse almost immediately when the nearest-neighbour seed is already optimal, while the \(n = 14\) instance keeps 992 nodes alive and cuts 5,613 branches. Runtimes were measured around a direct solver call on the development machine and are indicative only.
 
+Both tables of this section are reproducible with one command: `python scripts/measure_complexity.py` re-measures the same instance family (overlap 16, noise 0.3, seed 7), prints the scaling and memory tables for the machine it runs on, and writes the raw rows to `results/complexity_measurements.csv`. Node and state counts are hardware independent; the Branch and Bound columns depend on the sampled instance, and the script pins its instances deterministically, so its columns are comparable across machines.
+
 ## 5. Measured memory of the dynamic programming solver
 
 | Fragments | Reachable states \(n \cdot 2^{n-1}\) | Traced peak memory |
@@ -59,6 +61,7 @@ Peak memory was recorded by the tracing wrapper of `contract.run_algo`; the runt
 - **Dynamic Programming** has a predictable cost that does not depend on the instance: the reachable state count is fixed at \(n \cdot 2^{n-1}\). It is the reliable workhorse for 11 to 18 fragments, at the price of exponential memory.
 - **Branch and Bound** was the fastest exact solver on every measured instance and needs only linear extra space, but its node counts are instance dependent and its worst case remains factorial. Together with the dynamic program it covers the exact range up to 18 fragments.
 - Beyond 18 fragments only the heuristic solvers remain, which is why the greedy algorithm and the planned graph-based heuristic stay part of the comparison.
+- The committed benchmark rows (`results/results.csv`, fragment counts 5 to 12) show a measured gap to optimal of 0.0 for both heuristics on planted-overlap instances, matching the exact solvers; the gap becomes visible at larger fragment counts, where the demo in `scripts/demo_walkthrough.py` measures Greedy at 0.36 position accuracy against Graph-Based's 1.0 on the same 50-fragment instance. This is the practical trade-off: Greedy's single global edge sort has no repair mechanism, while the graph-based 2-opt pass fixes the misplaced segments at roughly quadratic cost per pass.
 
 ## 8. Limitations
 
