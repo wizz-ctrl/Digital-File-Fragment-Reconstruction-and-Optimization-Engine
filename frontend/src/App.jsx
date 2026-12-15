@@ -132,7 +132,7 @@ export default function App() {
         <Landscape/>
         <div className="intro">
           <h1>File Forge</h1>
-          <p>Upload a file or try a sample. We’ll split it into pieces, shuffle them, and show you which algorithms put them back in order fastest.</p>
+          <p>Shred any file into shuffled overlapping fragments, then watch five reconstruction algorithms race to put it back together—comparing their speed, memory, and accuracy.</p>
           <a className="start" href="#workspace">Start <ArrowDown aria-hidden="true"/></a>
         </div>
       </section>

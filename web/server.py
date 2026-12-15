@@ -127,6 +127,7 @@ def _handle_run(payload: dict[str, Any]) -> dict[str, Any]:
                 "skip_reason": res["skip_reason"],
                 "order": res["order"],
                 "steps": res["steps"],
+                "edges_used": res["edges_used"],
                 "download_b64": download_b64,
             }
         )
