@@ -1,61 +1,61 @@
 experiment,algorithm,seed,num_fragments,file_size_bytes,overlap_size,time_sec,peak_memory_kb,total_overlap,optimal_overlap,gap_to_optimal,nodes_explored,accuracy,exact_match,skipped,timeout,skip_reason,is_demo
-fragment_count,Brute Force,1,5,20480,16,0.000194,0.469,64.0,64,0.0,120,1.0,True,False,False,,False
-fragment_count,Greedy,1,5,20480,16,0.000166,1.008,64.0,64,0.0,4,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,1,5,20480,16,0.000565,3.562,64.0,64,0.0,80,1.0,True,False,False,,False
-fragment_count,Graph-Based,1,5,20480,16,0.000127,0.305,64.0,64,0.0,60,1.0,True,False,False,,False
-fragment_count,Branch and Bound,1,5,20480,16,0.000185,0.969,64.0,64,0.0,0,1.0,True,False,False,,False
-fragment_count,Brute Force,2,5,20480,16,0.000434,0.578,64.0,64,0.0,120,1.0,True,False,False,,False
-fragment_count,Greedy,2,5,20480,16,9.7e-05,0.758,64.0,64,0.0,4,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,2,5,20480,16,0.000918,3.562,64.0,64,0.0,80,1.0,True,False,False,,False
-fragment_count,Graph-Based,2,5,20480,16,0.000134,0.305,64.0,64,0.0,60,1.0,True,False,False,,False
-fragment_count,Branch and Bound,2,5,20480,16,0.000111,0.969,64.0,64,0.0,0,1.0,True,False,False,,False
-fragment_count,Brute Force,3,5,20480,16,0.000409,0.469,64.0,64,0.0,120,1.0,True,False,False,,False
-fragment_count,Greedy,3,5,20480,16,9.8e-05,0.758,64.0,64,0.0,4,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,3,5,20480,16,0.00073,3.562,64.0,64,0.0,80,1.0,True,False,False,,False
-fragment_count,Graph-Based,3,5,20480,16,0.000132,0.305,64.0,64,0.0,60,1.0,True,False,False,,False
-fragment_count,Branch and Bound,3,5,20480,16,0.000183,0.969,64.0,64,0.0,0,1.0,True,False,False,,False
-fragment_count,Brute Force,1,7,20480,16,0.01988,1.023,96.0,96,0.0,5040,1.0,True,False,False,,False
-fragment_count,Greedy,1,7,20480,16,0.000125,1.133,96.0,96,0.0,6,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,1,7,20480,16,0.003805,27.172,96.0,96,0.0,448,1.0,True,False,False,,False
-fragment_count,Graph-Based,1,7,20480,16,0.0002,0.32,96.0,96,0.0,168,1.0,True,False,False,,False
-fragment_count,Branch and Bound,1,7,20480,16,0.000146,1.016,96.0,96,0.0,0,1.0,True,False,False,,False
-fragment_count,Brute Force,2,7,20480,16,0.01987,0.914,96.0,96,0.0,5040,1.0,True,False,False,,False
-fragment_count,Greedy,2,7,20480,16,0.000135,0.883,96.0,96,0.0,6,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,2,7,20480,16,0.002717,27.172,96.0,96,0.0,448,1.0,True,False,False,,False
-fragment_count,Graph-Based,2,7,20480,16,0.00028,0.32,96.0,96,0.0,168,1.0,True,False,False,,False
-fragment_count,Branch and Bound,2,7,20480,16,0.000244,1.016,96.0,96,0.0,0,1.0,True,False,False,,False
-fragment_count,Brute Force,3,7,20480,16,0.020404,0.859,96.0,96,0.0,5040,1.0,True,False,False,,False
-fragment_count,Greedy,3,7,20480,16,7.5e-05,0.883,96.0,96,0.0,6,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,3,7,20480,16,0.004255,27.172,96.0,96,0.0,448,1.0,True,False,False,,False
-fragment_count,Graph-Based,3,7,20480,16,0.000202,0.32,96.0,96,0.0,168,1.0,True,False,False,,False
-fragment_count,Branch and Bound,3,7,20480,16,0.000311,1.016,96.0,96,0.0,0,1.0,True,False,False,,False
-fragment_count,Brute Force,1,9,20480,16,1.412074,0.953,128.0,128,0.0,362880,1.0,True,False,False,,False
-fragment_count,Greedy,1,9,20480,16,0.00012,1.258,128.0,128,0.0,8,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,1,9,20480,16,0.025095,133.609,128.0,128,0.0,2304,1.0,True,False,False,,False
-fragment_count,Graph-Based,1,9,20480,16,0.000206,0.461,128.0,128,0.0,360,1.0,True,False,False,,False
-fragment_count,Branch and Bound,1,9,20480,16,0.00019,1.125,128.0,128,0.0,0,1.0,True,False,False,,False
-fragment_count,Brute Force,2,9,20480,16,1.430358,1.062,128.0,128,0.0,362880,1.0,True,False,False,,False
-fragment_count,Greedy,2,9,20480,16,0.000316,1.008,128.0,128,0.0,8,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,2,9,20480,16,0.025155,133.609,128.0,128,0.0,2304,1.0,True,False,False,,False
-fragment_count,Graph-Based,2,9,20480,16,0.000389,0.43,128.0,128,0.0,360,1.0,True,False,False,,False
-fragment_count,Branch and Bound,2,9,20480,16,0.000631,1.125,128.0,128,0.0,0,1.0,True,False,False,,False
-fragment_count,Brute Force,3,9,20480,16,1.367439,1.008,128.0,128,0.0,362880,1.0,True,False,False,,False
-fragment_count,Greedy,3,9,20480,16,0.000119,1.008,128.0,128,0.0,8,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,3,9,20480,16,0.031364,133.609,128.0,128,0.0,2304,1.0,True,False,False,,False
-fragment_count,Graph-Based,3,9,20480,16,0.000383,0.461,128.0,128,0.0,360,1.0,True,False,False,,False
-fragment_count,Branch and Bound,3,9,20480,16,0.000434,1.125,128.0,128,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,1,5,20480,16,0.000149,1.992,64.0,64,0.0,120,1.0,True,False,False,,False
+fragment_count,Greedy,1,5,20480,16,0.000101,3.945,64.0,64,0.0,4,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,1,5,20480,16,0.000436,10.477,64.0,64,0.0,80,1.0,True,False,False,,False
+fragment_count,Graph-Based,1,5,20480,16,0.000117,2.0,64.0,64,0.0,60,1.0,True,False,False,,False
+fragment_count,Branch and Bound,1,5,20480,16,8.3e-05,3.961,64.0,64,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,2,5,20480,16,0.000157,2.102,64.0,64,0.0,120,1.0,True,False,False,,False
+fragment_count,Greedy,2,5,20480,16,5e-05,3.25,64.0,64,0.0,4,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,2,5,20480,16,0.000452,10.477,64.0,64,0.0,80,1.0,True,False,False,,False
+fragment_count,Graph-Based,2,5,20480,16,8.6e-05,1.961,64.0,64,0.0,60,1.0,True,False,False,,False
+fragment_count,Branch and Bound,2,5,20480,16,8.5e-05,3.961,64.0,64,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,3,5,20480,16,0.000163,1.992,64.0,64,0.0,120,1.0,True,False,False,,False
+fragment_count,Greedy,3,5,20480,16,5.4e-05,3.25,64.0,64,0.0,4,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,3,5,20480,16,0.000434,10.477,64.0,64,0.0,80,1.0,True,False,False,,False
+fragment_count,Graph-Based,3,5,20480,16,7.4e-05,1.961,64.0,64,0.0,60,1.0,True,False,False,,False
+fragment_count,Branch and Bound,3,5,20480,16,0.000135,3.961,64.0,64,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,1,7,20480,16,0.007396,2.652,96.0,96,0.0,5040,1.0,True,False,False,,False
+fragment_count,Greedy,1,7,20480,16,6.2e-05,3.625,96.0,96,0.0,6,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,1,7,20480,16,0.002303,34.145,96.0,96,0.0,448,1.0,True,False,False,,False
+fragment_count,Graph-Based,1,7,20480,16,0.000119,2.172,96.0,96,0.0,168,1.0,True,False,False,,False
+fragment_count,Branch and Bound,1,7,20480,16,0.000124,4.148,96.0,96,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,2,7,20480,16,0.00752,2.543,96.0,96,0.0,5040,1.0,True,False,False,,False
+fragment_count,Greedy,2,7,20480,16,6.3e-05,3.312,96.0,96,0.0,6,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,2,7,20480,16,0.002453,34.145,96.0,96,0.0,448,1.0,True,False,False,,False
+fragment_count,Graph-Based,2,7,20480,16,0.000117,2.008,96.0,96,0.0,168,1.0,True,False,False,,False
+fragment_count,Branch and Bound,2,7,20480,16,0.000114,4.148,96.0,96,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,3,7,20480,16,0.007222,2.488,96.0,96,0.0,5040,1.0,True,False,False,,False
+fragment_count,Greedy,3,7,20480,16,6e-05,3.312,96.0,96,0.0,6,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,3,7,20480,16,0.002601,34.145,96.0,96,0.0,448,1.0,True,False,False,,False
+fragment_count,Graph-Based,3,7,20480,16,0.000135,2.008,96.0,96,0.0,168,1.0,True,False,False,,False
+fragment_count,Branch and Bound,3,7,20480,16,0.000116,4.148,96.0,96,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,1,9,20480,16,0.604216,2.77,128.0,128,0.0,362880,1.0,True,False,False,,False
+fragment_count,Greedy,1,9,20480,16,7.3e-05,3.75,128.0,128,0.0,8,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,1,9,20480,16,0.013696,140.59,128.0,128,0.0,2304,1.0,True,False,False,,False
+fragment_count,Graph-Based,1,9,20480,16,0.000208,2.129,128.0,128,0.0,360,1.0,True,False,False,,False
+fragment_count,Branch and Bound,1,9,20480,16,0.000172,4.367,128.0,128,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,2,9,20480,16,0.600265,2.879,128.0,128,0.0,362880,1.0,True,False,False,,False
+fragment_count,Greedy,2,9,20480,16,8.9e-05,3.5,128.0,128,0.0,8,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,2,9,20480,16,0.014108,140.59,128.0,128,0.0,2304,1.0,True,False,False,,False
+fragment_count,Graph-Based,2,9,20480,16,0.000216,2.129,128.0,128,0.0,360,1.0,True,False,False,,False
+fragment_count,Branch and Bound,2,9,20480,16,0.000182,4.367,128.0,128,0.0,0,1.0,True,False,False,,False
+fragment_count,Brute Force,3,9,20480,16,0.597274,2.824,128.0,128,0.0,362880,1.0,True,False,False,,False
+fragment_count,Greedy,3,9,20480,16,7.5e-05,3.5,128.0,128,0.0,8,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,3,9,20480,16,0.014052,140.59,128.0,128,0.0,2304,1.0,True,False,False,,False
+fragment_count,Graph-Based,3,9,20480,16,0.00022,2.129,128.0,128,0.0,360,1.0,True,False,False,,False
+fragment_count,Branch and Bound,3,9,20480,16,0.000276,4.367,128.0,128,0.0,0,1.0,True,False,False,,False
 fragment_count,Brute Force,1,12,20480,16,,,,176,,0,,False,True,False,Brute Force handles at most 10 fragments (got 12),False
-fragment_count,Greedy,1,12,20480,16,8.4e-05,1.594,176.0,176,0.0,11,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,1,12,20480,16,0.440527,1278.188,176.0,176,0.0,24576,1.0,True,False,False,,False
-fragment_count,Graph-Based,1,12,20480,16,0.000937,0.516,176.0,176,0.0,858,1.0,True,False,False,,False
-fragment_count,Branch and Bound,1,12,20480,16,0.000522,1.188,176.0,176,0.0,0,1.0,True,False,False,,False
+fragment_count,Greedy,1,12,20480,16,0.00013,4.086,176.0,176,0.0,11,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,1,12,20480,16,0.280205,1285.223,176.0,176,0.0,24576,1.0,True,False,False,,False
+fragment_count,Graph-Based,1,12,20480,16,0.001683,2.238,176.0,176,0.0,858,1.0,True,False,False,,False
+fragment_count,Branch and Bound,1,12,20480,16,0.000322,4.656,176.0,176,0.0,0,1.0,True,False,False,,False
 fragment_count,Brute Force,2,12,20480,16,,,,176,,0,,False,True,False,Brute Force handles at most 10 fragments (got 12),False
-fragment_count,Greedy,2,12,20480,16,0.000128,1.219,176.0,176,0.0,11,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,2,12,20480,16,0.439018,1278.188,176.0,176,0.0,24576,1.0,True,False,False,,False
-fragment_count,Graph-Based,2,12,20480,16,0.000709,0.516,176.0,176,0.0,858,1.0,True,False,False,,False
-fragment_count,Branch and Bound,2,12,20480,16,0.000284,1.188,176.0,176,0.0,0,1.0,True,False,False,,False
+fragment_count,Greedy,2,12,20480,16,0.000167,3.711,176.0,176,0.0,11,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,2,12,20480,16,0.310535,1285.223,176.0,176,0.0,24576,1.0,True,False,False,,False
+fragment_count,Graph-Based,2,12,20480,16,0.00051,2.238,176.0,176,0.0,858,1.0,True,False,False,,False
+fragment_count,Branch and Bound,2,12,20480,16,0.000361,4.656,176.0,176,0.0,0,1.0,True,False,False,,False
 fragment_count,Brute Force,3,12,20480,16,,,,176,,0,,False,True,False,Brute Force handles at most 10 fragments (got 12),False
-fragment_count,Greedy,3,12,20480,16,0.000139,1.219,176.0,176,0.0,11,1.0,True,False,False,,False
-fragment_count,Dynamic Programming,3,12,20480,16,0.362214,1278.188,176.0,176,0.0,24576,1.0,True,False,False,,False
-fragment_count,Graph-Based,3,12,20480,16,0.000523,0.516,176.0,176,0.0,858,1.0,True,False,False,,False
-fragment_count,Branch and Bound,3,12,20480,16,0.000285,1.188,176.0,176,0.0,0,1.0,True,False,False,,False
+fragment_count,Greedy,3,12,20480,16,8.6e-05,3.711,176.0,176,0.0,11,1.0,True,False,False,,False
+fragment_count,Dynamic Programming,3,12,20480,16,0.344881,1285.223,176.0,176,0.0,24576,1.0,True,False,False,,False
+fragment_count,Graph-Based,3,12,20480,16,0.001279,2.238,176.0,176,0.0,858,1.0,True,False,False,,False
+fragment_count,Branch and Bound,3,12,20480,16,0.000654,4.656,176.0,176,0.0,0,1.0,True,False,False,,False

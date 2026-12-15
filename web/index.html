@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Forge · Fragment Reconstruction Engine</title>
+  <style>
+    /* =====================================================================
+       STRICT 3-COLOR SYSTEM (ZERO BLUE SHADES)
+       Light Mode:
+         Color 1 (Background): #F3EFE6  (Warm Alabaster)
+         Color 2 (Primary Ink / Structure): #181615 (Deep Obsidian Charcoal)
+         Color 3 (Contrary Secondary Accent): #10B981 (Electric Emerald)
+       Dark Mode (Inverts Color 1 & Color 2):
+         Color 1 (Background): #181615
+         Color 2 (Primary Ink / Structure): #F3EFE6
+         Color 3 (Contrary Secondary Accent): #10B981
+       ===================================================================== */
+    :root {
+      --bg: #F3EFE6;
+      --ink: #181615;
+      --accent: #10B981;
+      --shadow: 4px 4px 0px var(--ink);
+      --shadow-accent: 5px 5px 0px var(--accent);
+      --font-main: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #181615;
+      --ink: #F3EFE6;
+      --accent: #10B981;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: var(--font-main);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==================== TOP STICKY NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background-color: var(--bg);
+      border-bottom: 3px solid var(--ink);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #181615;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.8rem;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--ink);
+      background-color: var(--accent);
+      color: #181615;
+    }
+
+    .theme-btn {
+      background: var(--ink);
+      color: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 3px 3px 0px var(--accent);
+      transition: transform 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* ==================== CENTERED MAIN CONTAINER ==================== */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 5rem 1.5rem;
+    }
+
+    /* ==================== MINIMALIST CENTERED HERO ==================== */
+    .hero {
+      text-align: center;
+      padding: 2.2rem 1.5rem 2rem 1.5rem;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: 7px 7px 0px var(--accent);
+      margin-bottom: 2rem;
+      position: relative;
+      animation: fadeSlideUp 0.45s ease-out both;
+    }
+
+    #hero-dino-perch {
+      position: absolute;
+      top: -54px;
+      left: 28px;
+      width: 64px;
+      height: 54px;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #181615;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--bg);
+    }
+
+    .hero p {
+      margin: 0.75rem auto 0 auto;
+      max-width: 640px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--bg);
+      opacity: 0.9;
+    }
+
+    /* ==================== CONTROL STUDIO (CENTERED) ==================== */
+    .studio-card {
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      padding: 1.6rem;
+      margin-bottom: 2.2rem;
+      animation: fadeSlideUp 0.55s ease-out both;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.2fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel-box {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.1rem;
+      min-height: 248px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      background: var(--bg);
+    }
+
+    .panel-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 0.45rem;
+      margin: 0;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+    }
+
+    .seg-btn {
+      background: var(--bg);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.48rem 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #181615;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.25rem;
+    }
+
+    .field-val {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--ink);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .param-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .solver-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .solver-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      background: var(--bg);
+      color: var(--ink);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .solver-pill.selected {
+      background: var(--accent);
+      color: #181615;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .studio-footer {
+      margin-top: 1.3rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .forge-btn {
+      background: var(--accent);
+      color: #181615;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.85rem 2.8rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 5px 5px 0px var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .forge-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px var(--ink);
+    }
+
+    .forge-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .forge-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* ==================== SECTION HEADERS & KPI GRID ==================== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 2.4rem 0 1rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #181615;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .kpi-card {
+      height: 108px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-accent);
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+    }
+
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kpi-bar {
+      width: 42px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* ==================== DEFINED-SIZE GRAPH & CARD BOXES ==================== */
+    .card-box {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-card {
+      position: relative;
+      height: 360px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.18s ease;
+    }
+
+    .chart-card:hover {
+      box-shadow: var(--shadow-accent);
+    }
+
+    .chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0 0 0.4rem 0;
+      padding-left: 44px; /* space if dino perches on top-left border */
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 270px;
+      overflow: visible;
+    }
+
+    .bar-rect {
+      stroke: var(--ink);
+      stroke-width: 2;
+      transition: opacity 0.15s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom;
+    }
+
+    .bar-rect:hover {
+      opacity: 0.85;
+    }
+
+    /* ==================== FRAGMENT ORDER STRIPS ==================== */
+    .strip-block {
+      margin-bottom: 0.95rem;
+    }
+
+    .strip-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .strip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .frag-tile {
+      width: 42px;
+      height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: transform 0.12s ease;
+    }
+
+    .frag-tile:hover {
+      transform: translateY(-2px);
+    }
+
+    .frag-tile.wrong {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* ==================== TABLE & DOWNLOADS ==================== */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    th, td {
+      border: 2px solid var(--ink);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .dl-card {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.9rem;
+      background: var(--bg);
+      box-shadow: 3px 3px 0px var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .dl-btn {
+      background: var(--ink);
+      color: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--accent);
+    }
+
+    .dl-btn:hover {
+      background: var(--accent);
+      color: #181615;
+    }
+
+    /* ==================== TOOLTIP ==================== */
+    .tooltip {
+      position: fixed;
+      z-index: 950;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--bg);
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    /* ==================== TRUE 3D TRAVELING DINO MASCOT ==================== */
+    #dino-traveler {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 64px;
+      height: 60px;
+      z-index: 900;
+      pointer-events: none;
+      perspective: 420px;
+      will-change: transform;
+    }
+
+    .dino-3d-scene {
+      width: 64px;
+      height: 60px;
+      transform-style: preserve-3d;
+      transform: rotateX(-16deg) rotateY(28deg);
+      transition: transform 0.25s ease;
+    }
+
+    #dino-traveler.jumping .dino-3d-scene {
+      animation: dinoSpinHop 0.65s ease-in-out;
+    }
+
+    #dino-traveler.idle .dino-3d-scene {
+      animation: dinoIdleBob 2.4s ease-in-out infinite;
+    }
+
+    .dino-shadow-floor {
+      position: absolute;
+      bottom: -4px;
+      left: 10px;
+      width: 42px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.45;
+      transform: rotateX(75deg);
+    }
+
+    /* 3D Cuboid helper */
+    .cube {
+      position: absolute;
+      transform-style: preserve-3d;
+    }
+
+    .face {
+      position: absolute;
+      border: 1.5px solid var(--ink);
+      backface-visibility: visible;
+    }
+
+    /* Torso: 24 x 20 x 18 */
+    .c-torso {
+      width: 24px; height: 20px;
+      left: 16px; top: 24px;
+      transform: translate3d(0, 0, 0);
+    }
+    .c-torso .f-front  { width: 24px; height: 20px; background: var(--ink); transform: translateZ(9px); }
+    .c-torso .f-back   { width: 24px; height: 20px; background: var(--ink); transform: rotateY(180deg) translateZ(9px); }
+    .c-torso .f-right  { width: 18px; height: 20px; background: var(--accent); transform: rotateY(90deg) translateZ(15px); }
+    .c-torso .f-left   { width: 18px; height: 20px; background: var(--ink); transform: rotateY(-90deg) translateZ(9px); }
+    .c-torso .f-top    { width: 24px; height: 18px; background: var(--bg); transform: rotateX(90deg) translateZ(9px); }
+    .c-torso .f-bottom { width: 24px; height: 18px; background: var(--ink); transform: rotateX(-90deg) translateZ(11px); }
+
+    /* Head: 22 x 16 x 18 */
+    .c-head {
+      width: 22px; height: 16px;
+      left: 28px; top: 8px;
+    }
+    .c-head .f-front  { width: 22px; height: 16px; background: var(--ink); transform: translateZ(9px); }
+    .c-head .f-back   { width: 22px; height: 16px; background: var(--ink); transform: rotateY(180deg) translateZ(9px); }
+    .c-head .f-right  { width: 18px; height: 16px; background: var(--bg); transform: rotateY(90deg) translateZ(13px); }
+    .c-head .f-left   { width: 18px; height: 16px; background: var(--ink); transform: rotateY(-90deg) translateZ(9px); }
+    .c-head .f-top    { width: 22px; height: 18px; background: var(--accent); transform: rotateX(90deg) translateZ(9px); }
+    .c-head .f-bottom { width: 22px; height: 18px; background: var(--ink); transform: rotateX(-90deg) translateZ(7px); }
+
+    /* Eye on head front */
+    .dino-eye {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border: 1px solid var(--bg);
+      border-radius: 50%;
+      right: 4px;
+      top: 4px;
+    }
+
+    /* Tail: 14 x 10 x 10 */
+    .c-tail {
+      width: 14px; height: 10px;
+      left: 4px; top: 30px;
+    }
+    .c-tail .f-front  { width: 14px; height: 10px; background: var(--accent); transform: translateZ(5px); }
+    .c-tail .f-back   { width: 14px; height: 10px; background: var(--accent); transform: rotateY(180deg) translateZ(5px); }
+    .c-tail .f-top    { width: 14px; height: 10px; background: var(--bg); transform: rotateX(90deg) translateZ(5px); }
+    .c-tail .f-left   { width: 10px; height: 10px; background: var(--ink); transform: rotateY(-90deg) translateZ(5px); }
+
+    /* Dorsal Spike: 8 x 8 x 8 */
+    .c-spike {
+      width: 8px; height: 8px;
+      left: 20px; top: 16px;
+    }
+    .c-spike .f-front { width: 8px; height: 8px; background: var(--accent); transform: translateZ(4px); }
+    .c-spike .f-top   { width: 8px; height: 8px; background: var(--accent); transform: rotateX(90deg) translateZ(4px); }
+    .c-spike .f-right { width: 8px; height: 8px; background: var(--bg); transform: rotateY(90deg) translateZ(4px); }
+
+    /* Legs: 7 x 12 x 7 */
+    .c-leg-a {
+      width: 7px; height: 12px;
+      left: 20px; top: 44px;
+      animation: legRunA 0.55s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+    .c-leg-b {
+      width: 7px; height: 12px;
+      left: 31px; top: 44px;
+      animation: legRunB 0.55s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+    .c-leg-a .f-front, .c-leg-b .f-front { width: 7px; height: 12px; background: var(--accent); transform: translateZ(3.5px); }
+    .c-leg-a .f-right, .c-leg-b .f-right { width: 7px; height: 12px; background: var(--ink); transform: rotateY(90deg) translateZ(3.5px); }
+
+    @keyframes legRunA {
+      from { transform: rotateX(-22deg); }
+      to   { transform: rotateX(22deg); }
+    }
+    @keyframes legRunB {
+      from { transform: rotateX(22deg); }
+      to   { transform: rotateX(-22deg); }
+    }
+    @keyframes dinoIdleBob {
+      0%, 100% { transform: rotateX(-16deg) rotateY(28deg) translateY(0px); }
+      50%      { transform: rotateX(-12deg) rotateY(36deg) translateY(-6px); }
+    }
+    @keyframes dinoSpinHop {
+      0%   { transform: rotateX(-16deg) rotateY(28deg) scale(1); }
+      50%  { transform: rotateX(-26deg) rotateY(208deg) scale(1.18); }
+      100% { transform: rotateX(-16deg) rotateY(388deg) scale(1); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 920px) {
+      .studio-grid, .charts-grid, .dl-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating 3D Voxel Dino Mascot that travels & jumps across landmarks as you scroll -->
+  <div id="dino-traveler" class="idle" aria-hidden="true">
+    <div class="dino-3d-scene">
+      <div class="dino-shadow-floor"></div>
+      <div class="cube c-tail">
+        <div class="face f-front"></div>
+        <div class="face f-back"></div>
+        <div class="face f-top"></div>
+        <div class="face f-left"></div>
+      </div>
+      <div class="cube c-spike">
+        <div class="face f-front"></div>
+        <div class="face f-top"></div>
+        <div class="face f-right"></div>
+      </div>
+      <div class="cube c-torso">
+        <div class="face f-front"></div>
+        <div class="face f-back"></div>
+        <div class="face f-right"></div>
+        <div class="face f-left"></div>
+        <div class="face f-top"></div>
+        <div class="face f-bottom"></div>
+      </div>
+      <div class="cube c-head">
+        <div class="face f-front"><span class="dino-eye"></span></div>
+        <div class="face f-back"></div>
+        <div class="face f-right"></div>
+        <div class="face f-left"></div>
+        <div class="face f-top"></div>
+        <div class="face f-bottom"></div>
+      </div>
+      <div class="cube c-leg-a">
+        <div class="face f-front"></div>
+        <div class="face f-right"></div>
+      </div>
+      <div class="cube c-leg-b">
+        <div class="face f-front"></div>
+        <div class="face f-right"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <!-- Top Sticky Website Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">FF</span>
+        <span>File Forge</span>
+      </a>
+      <div class="nav-links">
+        <a href="#studio">Studio</a>
+        <a href="#strips-section">Strips</a>
+        <a href="#graphs-section">Graphs</a>
+        <a href="#heatmap-card">Matrix</a>
+        <a href="#benchmarks-card">Benchmarks</a>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle Light and Dark Mode">
+        <span class="theme-dot"></span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <!-- Minimalist Centered Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div id="hero-dino-perch" data-dino-anchor="hero"></div>
+      <span class="hero-tag">DAA Optimization Engine</span>
+      <h1 id="hero-title">File Forge</h1>
+      <p>Reconstruct shredded digital files by solving Maximum-Weight Hamiltonian Paths across byte overlaps.</p>
+    </section>
+
+    <!-- Centered Control Studio -->
+    <section id="studio" class="studio-card" aria-label="Experiment Control Studio">
+      <div class="studio-grid">
+        <!-- 1. Input Source -->
+        <div class="panel-box">
+          <h3 class="panel-title">1. Input Payload</h3>
+          <div class="seg-group" role="tablist" aria-label="Payload source">
+            <button type="button" class="seg-btn active" data-source="sample">Sample</button>
+            <button type="button" class="seg-btn" data-source="upload">Upload</button>
+            <button type="button" class="seg-btn" data-source="synthetic">Synthetic</button>
+          </div>
+
+          <div id="box-sample">
+            <label class="field-label" for="sampleSelect">Dataset in <code>data/</code></label>
+            <select id="sampleSelect"></select>
+          </div>
+
+          <div id="box-upload" style="display:none;">
+            <label class="dropzone" id="dropzone" for="fileInput">
+              Click or drop any file here
+              <input id="fileInput" type="file" style="display:none;" />
+            </label>
+            <div id="uploadInfo" style="font-size:0.74rem; margin-top:0.4rem; font-weight:700;">No file selected</div>
+          </div>
+
+          <div id="box-synthetic" style="display:none; font-size:0.78rem; line-height:1.45;">
+            Generates a controlled random payload with planted byte overlaps and tunable false-edge noise.
+          </div>
+        </div>
+
+        <!-- 2. Parameters -->
+        <div class="panel-box">
+          <h3 class="panel-title">2. Fragmentation Settings</h3>
+          <div class="param-grid">
+            <div>
+              <label class="field-label" for="fragRange">Fragments <span class="field-val" id="fragVal">8</span></label>
+              <input id="fragRange" type="range" min="4" max="100" step="1" value="8" />
+            </div>
+            <div>
+              <label class="field-label" for="ovRange">Overlap (B) <span class="field-val" id="ovVal">16</span></label>
+              <input id="ovRange" type="range" min="4" max="64" step="4" value="16" />
+            </div>
+            <div>
+              <label class="field-label" for="seedInput">Random Seed</label>
+              <input id="seedInput" type="number" min="0" max="999999" value="42" />
+            </div>
+            <div>
+              <label class="field-label" for="noiseRange">Noise <span class="field-val" id="noiseVal">0.00</span></label>
+              <input id="noiseRange" type="range" min="0" max="1" step="0.05" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Solvers -->
+        <div class="panel-box">
+          <h3 class="panel-title">3. Active Algorithms</h3>
+          <div id="solverPills" class="solver-pills"></div>
+        </div>
+      </div>
+
+      <div class="studio-footer">
+        <button id="forgeBtn" class="forge-btn" type="button">Forge File</button>
+      </div>
+    </section>
+
+    <!-- Live Results Container -->
+    <div id="resultsArea" style="display:none;">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- Fragment Strips -->
+      <section id="strips-section">
+        <div class="section-head">
+          <h2>Fragment Order Strips</h2>
+          <span class="badge" id="stripMatchBadge">Awaiting Run</span>
+        </div>
+        <div class="card-box" id="strips-card" data-dino-anchor="strips">
+          <div id="stripsContent"></div>
+          <div style="margin-top:0.8rem; max-width:340px;">
+            <label class="field-label" for="stripAlgoSelect">Inspect solver reconstruction</label>
+            <select id="stripAlgoSelect"></select>
+          </div>
+          <div id="reconStripContent" style="margin-top:0.85rem;"></div>
+        </div>
+      </section>
+
+      <!-- Differentiated Bar Charts -->
+      <section id="graphs-section">
+        <div class="section-head">
+          <h2>Algorithm Performance Charts</h2>
+          <span class="badge">Differentiated Bars</span>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card" id="chart-runtime" data-dino-anchor="chart">
+            <h3 class="chart-title">Runtime (seconds)</h3>
+            <svg class="chart-svg" id="svgRuntime"></svg>
+          </div>
+          <div class="chart-card" id="chart-overlap" data-dino-anchor="chart">
+            <h3 class="chart-title">Total Overlap (bytes)</h3>
+            <svg class="chart-svg" id="svgOverlap"></svg>
+          </div>
+          <div class="chart-card" id="chart-memory" data-dino-anchor="chart">
+            <h3 class="chart-title">Peak Traced Memory (KB)</h3>
+            <svg class="chart-svg" id="svgMemory"></svg>
+          </div>
+          <div class="chart-card" id="chart-accuracy" data-dino-anchor="chart">
+            <h3 class="chart-title">Position Accuracy (0 to 1)</h3>
+            <svg class="chart-svg" id="svgAccuracy"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Metrics Table & Downloads -->
+      <section>
+        <div class="section-head">
+          <h2>Solver Metrics &amp; Reconstructed Files</h2>
+          <button id="exportCsvBtn" class="dl-btn" type="button">Export Run CSV</button>
+        </div>
+        <div class="card-box">
+          <div class="table-wrap" id="metricsTableWrap"></div>
+          <div class="dl-grid" id="downloadsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Overlap Heatmap -->
+      <section>
+        <div class="section-head">
+          <h2>Directed Overlap Matrix (W)</h2>
+          <span class="badge">From &rarr; To (Bytes)</span>
+        </div>
+        <div class="card-box" id="heatmap-card" data-dino-anchor="heatmap">
+          <svg id="svgHeatmap" style="width:100%; height:360px;"></svg>
+        </div>
+      </section>
+    </div>
+
+    <!-- Saved Benchmarks (results/results.csv) -->
+    <section>
+      <div class="section-head">
+        <h2>Scaling Benchmark Suite</h2>
+        <span class="badge" id="benchSourceBadge">Loading...</span>
+      </div>
+      <div class="card-box" id="benchmarks-card" data-dino-anchor="bench">
+        <h3 class="chart-title" style="padding-left:44px;">Mean Runtime vs Fragment Count (Log Scale)</h3>
+        <svg id="svgBenchLine" style="width:100%; height:330px;"></svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Distinct, non-blue-dominant high-contrast algorithm bar colors
+    const ALGO_COLORS = {
+      "Brute Force": "#7C3AED",
+      "Greedy": "#10B981",
+      "Dynamic Programming": "#D97706",
+      "Graph-Based": "#E11D48",
+      "Branch and Bound": "#0D9488",
+    };
+
+    const state = {
+      sourceMode: "sample",
+      samples: [],
+      algorithms: [],
+      selectedAlgos: new Set(),
+      uploadedBytesB64: null,
+      uploadedName: "",
+      lastRun: null,
+      benchmarks: null,
+    };
+
+    // ==================== THEME SWITCHER (LIGHT / DARK) ====================
+    const rootEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(mode) {
+      rootEl.setAttribute("data-theme", mode);
+      localStorage.setItem("fileforge_theme", mode);
+      themeLabel.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
+      if (state.lastRun) renderRun(state.lastRun);
+      if (state.benchmarks) renderBenchmarks(state.benchmarks);
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+    applyTheme(localStorage.getItem("fileforge_theme") || "light");
+
+    // ==================== TOOLTIP HELPER ====================
+    const tooltip = document.getElementById("tooltip");
+    function showTip(evt, text) {
+      tooltip.textContent = text;
+      tooltip.style.left = (evt.clientX + 12) + "px";
+      tooltip.style.top = (evt.clientY - 28) + "px";
+      tooltip.style.opacity = "1";
+    }
+    function hideTip() {
+      tooltip.style.opacity = "0";
+    }
+
+    // ==================== 3D TRAVELING JUMPING DINO MASCOT ====================
+    const dinoEl = document.getElementById("dino-traveler");
+    let currentAnchorEl = null;
+    let dinoPos = { x: 40, y: 80 };
+    let animFrame = null;
+
+    function getAnchorCoords(el) {
+      const rect = el.getBoundingClientRect();
+      if (el.id === "hero-dino-perch") {
+        return { x: rect.left, y: Math.max(58, rect.top + 8) };
+      }
+      // Top-left border of the target graph/card
+      return { x: rect.left + 14, y: Math.max(64, rect.top - 36) };
+    }
+
+    function jumpDinoTo(el) {
+      if (!el) return;
+      const target = getAnchorCoords(el);
+      if (currentAnchorEl === el) {
+        dinoPos = target;
+        dinoEl.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
+        return;
+      }
+      currentAnchorEl = el;
+      const startX = dinoPos.x;
+      const startY = dinoPos.y;
+      const dx = target.x - startX;
+      const dy = target.y - startY;
+      const duration = 520;
+      const startTime = performance.now();
+
+      dinoEl.classList.remove("idle");
+      dinoEl.classList.add("jumping");
+      if (animFrame) cancelAnimationFrame(animFrame);
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const liveTarget = getAnchorCoords(el);
+        const curX = startX + (liveTarget.x - startX) * ease;
+        const arc = Math.sin(t * Math.PI) * 58;
+        const curY = startY + (liveTarget.y - startY) * ease - arc;
+
+        dinoPos = { x: curX, y: curY };
+        dinoEl.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+
+        if (t < 1) {
+          animFrame = requestAnimationFrame(step);
+        } else {
+          dinoEl.classList.remove("jumping");
+          dinoEl.classList.add("idle");
+          dinoPos = liveTarget;
+          dinoEl.style.transform = `translate3d(${liveTarget.x}px, ${liveTarget.y}px, 0)`;
+        }
+      }
+      animFrame = requestAnimationFrame(step);
+    }
+
+    function pickActiveLandmark() {
+      const candidates = Array.from(document.querySelectorAll("[data-dino-anchor]"))
+        .filter(el => el.offsetParent !== null);
+      if (!candidates.length) return;
+
+      // If near top of page, stay on hero header
+      if (window.scrollY < 140) {
+        jumpDinoTo(candidates[0]);
+        return;
+      }
+
+      const focusY = window.innerHeight * 0.34;
+      let best = candidates[0];
+      let bestDist = Infinity;
+      for (const el of candidates) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 70 || r.top > window.innerHeight - 40) continue;
+        const dist = Math.abs(r.top - focusY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = el;
+        }
+      }
+      jumpDinoTo(best);
+    }
+
+    window.addEventListener("scroll", pickActiveLandmark, { passive: true });
+    window.addEventListener("resize", pickActiveLandmark, { passive: true });
+
+    // ==================== STUDIO CONTROLS ====================
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.sourceMode = btn.dataset.source;
+        document.getElementById("box-sample").style.display = state.sourceMode === "sample" ? "block" : "none";
+        document.getElementById("box-upload").style.display = state.sourceMode === "upload" ? "block" : "none";
+        document.getElementById("box-synthetic").style.display = state.sourceMode === "synthetic" ? "block" : "none";
+      });
+    });
+
+    const fragRange = document.getElementById("fragRange");
+    const ovRange = document.getElementById("ovRange");
+    const noiseRange = document.getElementById("noiseRange");
+    fragRange.addEventListener("input", () => document.getElementById("fragVal").textContent = fragRange.value);
+    ovRange.addEventListener("input", () => document.getElementById("ovVal").textContent = ovRange.value);
+    noiseRange.addEventListener("input", () => document.getElementById("noiseVal").textContent = Number(noiseRange.value).toFixed(2));
+
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    function handleFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const bytes = new Uint8Array(reader.result);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        state.uploadedBytesB64 = btoa(bin);
+        state.uploadedName = file.name;
+        document.getElementById("uploadInfo").textContent = `${file.name} (${file.size.toLocaleString()} bytes)`;
+      };
+      reader.readAsArrayBuffer(file);
+    }
+    fileInput.addEventListener("change", e => handleFile(e.target.files[0]));
+    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      handleFile(e.dataTransfer.files[0]);
+    });
+
+    // ==================== SVG BAR CHART RENDERER ====================
+    function renderBarChart(svgId, rows, valueKey, formatter) {
+      const svg = document.getElementById(svgId);
+      const width = 500;
+      const height = 260;
+      const pad = { top: 24, right: 16, bottom: 52, left: 56 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = "";
+
+      const valid = rows.filter(r => !r.skipped && r[valueKey] !== null && r[valueKey] !== undefined);
+      if (!valid.length) {
+        svg.innerHTML = `<text x="250" y="130" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">No active data (all solvers skipped)</text>`;
+        return;
+      }
+
+      const maxVal = Math.max(...valid.map(r => Number(r[valueKey])), 1e-6);
+      const step = plotW / valid.length;
+      const barW = Math.min(54, step * 0.62);
+
+      // Axes
+      const axis = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      axis.setAttribute("d", `M${pad.left},${pad.top} V${pad.top + plotH} H${pad.left + plotW}`);
+      axis.setAttribute("stroke", "var(--ink)");
+      axis.setAttribute("stroke-width", "2.5");
+      axis.setAttribute("fill", "none");
+      svg.appendChild(axis);
+
+      // Horizontal grid lines
+      for (let t = 0; t <= 4; t++) {
+        const y = pad.top + plotH - (plotH * t) / 4;
+        const val = (maxVal * t) / 4;
+        const grid = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        grid.setAttribute("x1", pad.left);
+        grid.setAttribute("x2", pad.left + plotW);
+        grid.setAttribute("y1", y);
+        grid.setAttribute("y2", y);
+        grid.setAttribute("stroke", "var(--ink)");
+        grid.setAttribute("stroke-opacity", "0.14");
+        svg.appendChild(grid);
+
+        const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lbl.setAttribute("x", pad.left - 8);
+        lbl.setAttribute("y", y + 4);
+        lbl.setAttribute("text-anchor", "end");
+        lbl.setAttribute("fill", "var(--ink)");
+        lbl.setAttribute("font-size", "10");
+        lbl.setAttribute("font-weight", "700");
+        lbl.textContent = formatter(val);
+        svg.appendChild(lbl);
+      }
+
+      valid.forEach((row, idx) => {
+        const v = Number(row[valueKey]);
+        const h = Math.max(2, (v / maxVal) * plotH);
+        const x = pad.left + idx * step + (step - barW) / 2;
+        const y = pad.top + plotH - h;
+        const col = ALGO_COLORS[row.base_name] || "var(--accent)";
+
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", x);
+        rect.setAttribute("y", y);
+        rect.setAttribute("width", barW);
+        rect.setAttribute("height", h);
+        rect.setAttribute("rx", "4");
+        rect.setAttribute("fill", col);
+        rect.setAttribute("class", "bar-rect");
+        rect.addEventListener("mousemove", e => showTip(e, `${row.algorithm}: ${formatter(v)}`));
+        rect.addEventListener("mouseleave", hideTip);
+        svg.appendChild(rect);
+
+        const xLbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        xLbl.setAttribute("x", x + barW / 2);
+        xLbl.setAttribute("y", pad.top + plotH + 18);
+        xLbl.setAttribute("text-anchor", "middle");
+        xLbl.setAttribute("fill", "var(--ink)");
+        xLbl.setAttribute("font-size", "10");
+        xLbl.setAttribute("font-weight", "700");
+        xLbl.textContent = row.base_name.replace("Dynamic Programming", "DP").replace("Branch and Bound", "B&B");
+        svg.appendChild(xLbl);
+      });
+    }
+
+    // ==================== FRAGMENT STRIPS ====================
+    function stripColor(pos, total) {
+      if (total <= 1) return { bg: "var(--accent)", fg: "#181615" };
+      const t = pos / (total - 1);
+      // Warm Charcoal (24,22,21) -> Alabaster (243,239,230) -> Emerald (16,185,129)
+      let r, g, b;
+      if (t <= 0.5) {
+        const u = t * 2;
+        r = Math.round(24 + (243 - 24) * u);
+        g = Math.round(22 + (239 - 22) * u);
+        b = Math.round(21 + (230 - 21) * u);
+      } else {
+        const u = (t - 0.5) * 2;
+        r = Math.round(243 + (16 - 243) * u);
+        g = Math.round(239 + (185 - 239) * u);
+        b = Math.round(230 + (129 - 230) * u);
+      }
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      return { bg: `rgb(${r},${g},${b})`, fg: lum > 140 ? "#181615" : "#F3EFE6" };
+    }
+
+    function buildStripHTML(title, order, trueRank, refOrder = null) {
+      const n = order.length;
+      const tiles = order.map((fragIdx, pos) => {
+        const rank = trueRank[fragIdx] ?? pos;
+        const c = stripColor(rank, n);
+        const wrong = refOrder && refOrder[pos] !== fragIdx ? " wrong" : "";
+        return `<div class="frag-tile${wrong}" style="background:${c.bg};color:${c.fg};" title="Fragment F${fragIdx} (true #${rank})">F${fragIdx}</div>`;
+      }).join("");
+      return `<div class="strip-block"><div class="strip-label">${title}</div><div class="strip-row">${tiles}</div></div>`;
+    }
+
+    // ==================== OVERLAP HEATMAP ====================
+    function renderHeatmap(W) {
+      const svg = document.getElementById("svgHeatmap");
+      const n = W.length;
+      const size = 340;
+      const pad = 34;
+      const cell = (size - pad - 10) / n;
+      svg.setAttribute("viewBox", `0 0 ${size + 120} ${size}`);
+      svg.innerHTML = "";
+
+      const maxW = Math.max(1, ...W.flat());
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          const v = W[i][j];
+          const ratio = v / maxW;
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", 60 + pad + j * cell);
+          rect.setAttribute("y", pad + i * cell);
+          rect.setAttribute("width", Math.max(2, cell - 1));
+          rect.setAttribute("height", Math.max(2, cell - 1));
+          rect.setAttribute("fill", v === 0 ? "var(--bg)" : "var(--accent)");
+          rect.setAttribute("fill-opacity", v === 0 ? "1" : (0.28 + 0.72 * ratio).toFixed(2));
+          rect.setAttribute("stroke", "var(--ink)");
+          rect.setAttribute("stroke-width", n <= 20 ? "1" : "0.3");
+          rect.addEventListener("mousemove", e => showTip(e, `W[F${i} -> F${j}] = ${v} bytes`));
+          rect.addEventListener("mouseleave", hideTip);
+          svg.appendChild(rect);
+        }
+        if (n <= 20) {
+          const yl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          yl.setAttribute("x", 54 + pad);
+          yl.setAttribute("y", pad + i * cell + cell * 0.68);
+          yl.setAttribute("text-anchor", "end");
+          yl.setAttribute("fill", "var(--ink)");
+          yl.setAttribute("font-size", "9");
+          yl.setAttribute("font-weight", "700");
+          yl.textContent = `F${i}`;
+          svg.appendChild(yl);
+        }
+      }
+    }
+
+    // ==================== BENCHMARK LOG-SCALE LINE CHART ====================
+    function renderBenchmarks(bench) {
+      document.getElementById("benchSourceBadge").textContent = bench.source;
+      const svg = document.getElementById("svgBenchLine");
+      const width = 980;
+      const height = 310;
+      const pad = { top: 24, right: 170, bottom: 42, left: 66 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = "";
+
+      const rows = bench.rows.filter(r => !r.skipped && !r.timeout && r.time_sec !== null && r.num_fragments);
+      if (!rows.length) return;
+
+      const byAlgo = {};
+      rows.forEach(r => {
+        if (!byAlgo[r.algorithm]) byAlgo[r.algorithm] = {};
+        if (!byAlgo[r.algorithm][r.num_fragments]) byAlgo[r.algorithm][r.num_fragments] = [];
+        byAlgo[r.algorithm][r.num_fragments].push(Math.max(1e-5, Number(r.time_sec)));
+      });
+
+      const ns = [...new Set(rows.map(r => Number(r.num_fragments)))].sort((a, b) => a - b);
+      const minLog = -5;
+      const maxLog = 1;
+
+      const axis = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      axis.setAttribute("d", `M${pad.left},${pad.top} V${pad.top + plotH} H${pad.left + plotW}`);
+      axis.setAttribute("stroke", "var(--ink)");
+      axis.setAttribute("stroke-width", "2.5");
+      axis.setAttribute("fill", "none");
+      svg.appendChild(axis);
+
+      for (let p = minLog; p <= maxLog; p++) {
+        const y = pad.top + plotH - ((p - minLog) / (maxLog - minLog)) * plotH;
+        const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lbl.setAttribute("x", pad.left - 8);
+        lbl.setAttribute("y", y + 4);
+        lbl.setAttribute("text-anchor", "end");
+        lbl.setAttribute("fill", "var(--ink)");
+        lbl.setAttribute("font-size", "10");
+        lbl.setAttribute("font-weight", "700");
+        lbl.textContent = `1e${p}s`;
+        svg.appendChild(lbl);
+      }
+
+      ns.forEach((nVal, i) => {
+        const x = pad.left + (ns.length === 1 ? plotW / 2 : (i / (ns.length - 1)) * plotW);
+        const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lbl.setAttribute("x", x);
+        lbl.setAttribute("y", pad.top + plotH + 20);
+        lbl.setAttribute("text-anchor", "middle");
+        lbl.setAttribute("fill", "var(--ink)");
+        lbl.setAttribute("font-size", "10");
+        lbl.setAttribute("font-weight", "700");
+        lbl.textContent = `${nVal} frags`;
+        svg.appendChild(lbl);
+      });
+
+      Object.keys(byAlgo).forEach((algo, aIdx) => {
+        const col = ALGO_COLORS[algo] || "var(--accent)";
+        const pts = [];
+        ns.forEach((nVal, i) => {
+          const vals = byAlgo[algo][nVal];
+          if (!vals) return;
+          const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+          const logV = Math.max(minLog, Math.min(maxLog, Math.log10(mean)));
+          const x = pad.left + (ns.length === 1 ? plotW / 2 : (i / (ns.length - 1)) * plotW);
+          const y = pad.top + plotH - ((logV - minLog) / (maxLog - minLog)) * plotH;
+          pts.push({ x, y, mean, nVal });
+        });
+        if (pts.length > 1) {
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          line.setAttribute("points", pts.map(p => `${p.x},${p.y}`).join(" "));
+          line.setAttribute("fill", "none");
+          line.setAttribute("stroke", col);
+          line.setAttribute("stroke-width", "3");
+          svg.appendChild(line);
+        }
+        pts.forEach(p => {
+          const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          dot.setAttribute("cx", p.x);
+          dot.setAttribute("cy", p.y);
+          dot.setAttribute("r", "5");
+          dot.setAttribute("fill", col);
+          dot.setAttribute("stroke", "var(--ink)");
+          dot.setAttribute("stroke-width", "1.8");
+          dot.addEventListener("mousemove", e => showTip(e, `${algo} (n=${p.nVal}): ${p.mean.toFixed(5)}s`));
+          dot.addEventListener("mouseleave", hideTip);
+          svg.appendChild(dot);
+        });
+
+        // Legend
+        const ly = pad.top + 18 + aIdx * 24;
+        const lx = pad.left + plotW + 18;
+        const swatch = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        swatch.setAttribute("x", lx);
+        swatch.setAttribute("y", ly - 10);
+        swatch.setAttribute("width", "14");
+        swatch.setAttribute("height", "14");
+        swatch.setAttribute("rx", "3");
+        swatch.setAttribute("fill", col);
+        swatch.setAttribute("stroke", "var(--ink)");
+        swatch.setAttribute("stroke-width", "1.5");
+        svg.appendChild(swatch);
+
+        const ltxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        ltxt.setAttribute("x", lx + 22);
+        ltxt.setAttribute("y", ly + 1);
+        ltxt.setAttribute("fill", "var(--ink)");
+        ltxt.setAttribute("font-size", "11");
+        ltxt.setAttribute("font-weight", "700");
+        ltxt.textContent = algo;
+        svg.appendChild(ltxt);
+      });
+    }
+
+    // ==================== RENDER LIVE RUN ====================
+    function renderRun(data) {
+      state.lastRun = data;
+      document.getElementById("resultsArea").style.display = "block";
+
+      const bestOv = Math.max(0, ...data.results.filter(r => !r.skipped).map(r => r.total_overlap || 0));
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Payload</div><div class="kpi-val" title="${data.source_label}">${data.source_label}</div><div class="kpi-bar"></div></div>
+        <div class="kpi-card"><div class="kpi-label">Fragments</div><div class="kpi-val">${data.num_fragments}</div><div class="kpi-bar"></div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Bytes</div><div class="kpi-val">${data.total_bytes.toLocaleString()} B</div><div class="kpi-bar"></div></div>
+        <div class="kpi-card"><div class="kpi-label">Best Overlap</div><div class="kpi-val">${bestOv} B</div><div class="kpi-bar"></div></div>
+      `;
+
+      // Strips
+      const trueOrder = data.true_order || Array.from({ length: data.num_fragments }, (_, i) => i);
+      const trueRank = {};
+      trueOrder.forEach((f, pos) => { trueRank[f] = pos; });
+      const shuffled = Array.from({ length: data.num_fragments }, (_, i) => i);
+
+      document.getElementById("stripsContent").innerHTML =
+        buildStripHTML("Original Order (Ground Truth)", trueOrder, trueRank) +
+        buildStripHTML("Shuffled Order", shuffled, trueRank);
+
+      const validResults = data.results.filter(r => !r.skipped && r.order);
+      const sel = document.getElementById("stripAlgoSelect");
+      sel.innerHTML = validResults.map(r => `<option value="${r.algorithm}">${r.algorithm}</option>`).join("");
+      const updateReconStrip = () => {
+        const found = validResults.find(r => r.algorithm === sel.value) || validResults[0];
+        if (!found) {
+          document.getElementById("reconStripContent").innerHTML = "";
+          return;
+        }
+        document.getElementById("stripMatchBadge").textContent = found.exact_match ? "Exact Match" : `Accuracy ${(found.accuracy * 100).toFixed(1)}%`;
+        document.getElementById("reconStripContent").innerHTML =
+          buildStripHTML(`Reconstructed — ${found.algorithm}`, found.order, trueRank, trueOrder);
+      };
+      sel.onchange = updateReconStrip;
+      updateReconStrip();
+
+      // Charts
+      renderBarChart("svgRuntime", data.results, "time_sec", v => v < 0.01 ? v.toFixed(4) : v.toFixed(3));
+      renderBarChart("svgOverlap", data.results, "total_overlap", v => Math.round(v).toString());
+      renderBarChart("svgMemory", data.results, "peak_memory_kb", v => v.toFixed(1));
+      renderBarChart("svgAccuracy", data.results, "accuracy", v => v.toFixed(2));
+
+      // Table
+      const rowsHtml = data.results.map(r => `
+        <tr>
+          <td><strong>${r.algorithm}</strong></td>
+          <td>${r.skipped ? "-" : r.time_sec}</td>
+          <td>${r.skipped ? "-" : r.peak_memory_kb}</td>
+          <td>${r.skipped ? "-" : r.total_overlap}</td>
+          <td>${r.nodes_explored}</td>
+          <td>${r.skipped || r.accuracy === null ? "-" : r.accuracy}</td>
+          <td>${r.skipped ? "Skipped" : (r.exact_match ? "Yes" : "No")}</td>
+          <td>${r.skip_reason || (r.is_demo ? "Demo stand-in" : "OK")}</td>
+        </tr>
+      `).join("");
+      document.getElementById("metricsTableWrap").innerHTML = `
+        <table>
+          <thead><tr><th>Algorithm</th><th>Time (s)</th><th>Memory (KB)</th><th>Overlap (B)</th><th>Nodes</th><th>Accuracy</th><th>Exact</th><th>Status</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      // Downloads
+      document.getElementById("downloadsGrid").innerHTML = validResults.map(r => {
+        const safe = r.algorithm.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+        return `
+          <div class="dl-card">
+            <div><strong>${r.algorithm}</strong><div style="font-size:0.72rem;opacity:0.8;">Overlap: ${r.total_overlap} B</div></div>
+            <button type="button" class="dl-btn" data-dl="${safe}" data-b64="${r.download_b64}">Download Binary</button>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-dl]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const binStr = atob(btn.dataset.b64);
+          const arr = new Uint8Array(binStr.length);
+          for (let i = 0; i < binStr.length; i++) arr[i] = binStr.charCodeAt(i);
+          const blob = new Blob([arr], { type: "application/octet-stream" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `reconstructed_${btn.dataset.dl}.bin`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      });
+
+      renderHeatmap(data.W);
+      setTimeout(pickActiveLandmark, 80);
+    }
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!state.lastRun) return;
+      const cols = ["algorithm", "time_sec", "peak_memory_kb", "total_overlap", "nodes_explored", "accuracy", "exact_match", "skipped", "skip_reason"];
+      const lines = [cols.join(",")];
+      state.lastRun.results.forEach(r => lines.push(cols.map(c => JSON.stringify(r[c] ?? "")).join(",")));
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "fileforge_run.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ==================== FORGE BUTTON ====================
+    document.getElementById("forgeBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("forgeBtn");
+      btn.disabled = true;
+      btn.textContent = "Forging...";
+      try {
+        const res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            source_mode: state.sourceMode,
+            sample_name: document.getElementById("sampleSelect").value,
+            file_b64: state.uploadedBytesB64,
+            file_name: state.uploadedName,
+            num_fragments: Number(fragRange.value),
+            overlap_size: Number(ovRange.value),
+            seed: Number(document.getElementById("seedInput").value),
+            noise: Number(noiseRange.value),
+            selected_algos: Array.from(state.selectedAlgos),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Run failed");
+        renderRun(data);
+      } catch (err) {
+        alert("Forge failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Forge File";
+      }
+    });
+
+    // ==================== INITIAL BOOT ====================
+    async function init() {
+      const res = await fetch("/api/init");
+      const initData = await res.json();
+
+      state.samples = initData.samples;
+      const sampleSel = document.getElementById("sampleSelect");
+      sampleSel.innerHTML = initData.samples
+        .map(s => `<option value="${s.name}">${s.name} (${s.size_bytes.toLocaleString()} B)</option>`)
+        .join("");
+      if (!initData.samples.length) {
+        document.querySelector('[data-source="synthetic"]').click();
+      }
+
+      state.algorithms = initData.algorithms;
+      const pillsWrap = document.getElementById("solverPills");
+      pillsWrap.innerHTML = "";
+      initData.algorithms.forEach(a => {
+        state.selectedAlgos.add(a.name);
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "solver-pill selected";
+        pill.innerHTML = `<span>${a.label}</span><span>ON</span>`;
+        pill.addEventListener("click", () => {
+          if (state.selectedAlgos.has(a.name)) {
+            state.selectedAlgos.delete(a.name);
+            pill.classList.remove("selected");
+            pill.lastElementChild.textContent = "OFF";
+          } else {
+            state.selectedAlgos.add(a.name);
+            pill.classList.add("selected");
+            pill.lastElementChild.textContent = "ON";
+          }
+        });
+        pillsWrap.appendChild(pill);
+      });
+
+      state.benchmarks = initData.benchmarks;
+      renderBenchmarks(initData.benchmarks);
+
+      // Position 3D Dino on the Hero header at startup
+      const heroPerch = document.getElementById("hero-dino-perch");
+      if (heroPerch) {
+        const coords = getAnchorCoords(heroPerch);
+        dinoPos = coords;
+        currentAnchorEl = heroPerch;
+        dinoEl.style.transform = `translate3d(${coords.x}px, ${coords.y}px, 0)`;
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
