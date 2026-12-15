@@ -149,8 +149,8 @@ class TestSprint1(unittest.TestCase):
         self.assertEqual(list(algos.keys()), list(contract.ALGORITHM_NAMES))
         self.assertFalse(algos["Greedy"]["is_demo"])
         self.assertEqual(algos["Greedy"]["label"], "Greedy")
-        self.assertTrue(algos["Brute Force"]["is_demo"])
-        self.assertEqual(algos["Brute Force"]["label"], "Brute Force (demo)")
+        self.assertFalse(algos["Brute Force"]["is_demo"])
+        self.assertEqual(algos["Brute Force"]["label"], "Brute Force")
 
         core = registry.get_core()
         self.assertFalse(core["is_demo"])
