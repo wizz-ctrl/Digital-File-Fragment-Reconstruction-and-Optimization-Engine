@@ -41,8 +41,9 @@ The solver reports both `nodes_explored` (nodes whose children were generated) a
 - **Three-way agreement:** on 10 additional random instances all three solvers must return one and the same `total_overlap`.
 - **End-to-end reconstruction:** a 15,000-byte generated text is fragmented, reordered, and merged back through `contract.merge_fragments`; each exact solver must recover the original order with accuracy 1.0 and reproduce the source bytes exactly.
 - **Edge cases and registration:** a zero-overlap matrix, the skip behaviour above each cap, and the registry entries for all three algorithms.
+- **Final Sprint 3 verification:** 50 generated instances (seeds 101 to 150, fragment counts 5 to 10, noise levels 0.0/0.2/0.4) with all three solvers compared pairwise and, for the 33 instances up to 8 fragments, against the trusted reference. The evidence is committed as `results/exact_agreement_50cases.csv` and `results/verification_evidence.txt`; `tests/test_sprint3.py` re-runs a deterministic subset and re-checks the committed rows, and `python scripts/run_verification.py` regenerates everything with one command.
 
-The full suite currently runs 24 tests, all passing.
+The full suite currently runs 37 tests, all passing.
 
 ## 6. Measured results on the sample data files
 
@@ -50,8 +51,8 @@ The three files in `data/` were fragmented with `core.fragmenter.fragment_file` 
 
 | File | Fragments | Optimal overlap | Brute Force | Dynamic Programming | Branch and Bound |
 |---|---|---|---|---|---|
-| `sample_text.txt` (20,132 B) | 10 | 144 | 3,628,800 nodes, 7.0 s | 5,120 nodes, 0.04 s | 0 explored, 10 cut |
-| `sample_image.jpg` (51,914 B) | 10 | 144 | 3,628,800 nodes, 7.3 s | 5,120 nodes, 0.04 s | 0 explored, 10 cut |
+| `sample_text.txt` (21,121 B) | 10 | 144 | 3,628,800 nodes, 7.5 s | 5,120 nodes, 0.04 s | 0 explored, 10 cut |
+| `sample_image.jpg` (51,914 B) | 10 | 144 | 3,628,800 nodes, 7.1 s | 5,120 nodes, 0.04 s | 0 explored, 10 cut |
 | `sample_document.pdf` (12,765 B) | 8 | 112 | 40,320 nodes, 0.07 s | 1,024 nodes, 0.004 s | 0 explored, 8 cut |
 
 For every file the three solvers returned the same optimal total overlap, the recovered order matched the original with accuracy 1.0, and `contract.merge_fragments` reproduced the source file byte for byte. The zero node count of Branch and Bound is expected behaviour: the nearest-neighbour seed already found the optimal path, so every root branch was pruned by the incoming-overlap bound before expansion. Instances where the bound is less decisive are analysed in `report/03_complexity.md`.
@@ -59,6 +60,7 @@ For every file the three solvers returned the same optimal total overlap, the re
 ## 7. Limitations
 
 - Two different orderings can share the same optimal total overlap when the overlap matrix contains ties. The verification therefore compares `total_overlap` values across solvers, as the project guide requires, and does not assume identical orderings.
+- An accidental suffix-prefix match longer than the planted overlap can exist in real content. The original `sample_text.txt` contained a repeated phrase that created a 19-byte overlap across one fragment boundary at 25 fragments while the planted overlap was 16, so even the perfect ordering lost 3 bytes on merge and a byte-exact round trip was impossible. The file was regenerated as varied prose with verified clean boundaries (overlap 16 holds exactly at every join for every fragment count from 4 to 100); `python scripts/make_sample_text.py` regenerates and re-verifies it deterministically, and `tests/test_sprint3.py` guards the property.
 - All three solvers are exact but capped: Brute Force above 10 fragments, the other two above 18. Larger inputs belong to the heuristic solvers.
 - Runtimes depend on hardware and Python version; node counts are the machine-independent basis of comparison.
 - The measured instances use the planted-overlap generator and the sample files in `data/`; results on arbitrarily corrupted real-world fragments are not covered by this report.

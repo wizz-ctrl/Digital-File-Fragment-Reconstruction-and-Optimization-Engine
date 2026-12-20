@@ -90,5 +90,6 @@ The three exact solvers agreed on all 50 seeded verification cases. Both heurist
 - [Complexity, measured scaling, and trade-offs](03_complexity.md)
 - [Dashboard and interpretation](04_dashboard.md)
 - [Demo and viva](05_demo.md)
+- [Meerab's detailed walkthrough](05_demo_script.md) and [exact-solver verification evidence](../results/verification_evidence.txt)
 - [Measured results, charts, and gap analysis](06_results.md)
 - [Per-trial benchmark CSV](../results/sprint3.csv) and [50-case exact-solver agreement](../results/exact-verification.csv)

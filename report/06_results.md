@@ -1,5 +1,7 @@
 # Sprint 3 measured results
 
+This CSV predates the replacement of the bundled text sample. Re-running the suite uses the corrected sample for the fragment-count and overlap sweeps, so the recorded measurements describe the earlier input.
+
 The CSV contains 222 recorded trials. 192 completed, 3 timed out, and 27 were skipped.
 
 ![Mean runtime rises with fragment count. Position accuracy is grouped by planted overlap.](sprint3-figures.png)

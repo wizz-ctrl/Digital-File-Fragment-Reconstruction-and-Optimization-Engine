@@ -1,0 +1,18 @@
+EXACT ALGORITHM VERIFICATION EVIDENCE (Sprint 3, Meerab)
+=========================================================
+Cases checked          : 50
+Command                : python scripts/run_verification.py
+Instance family        : contract.make_fake_instance(overlap=16), seeds 101..150,
+                         fragment counts 5..10, noise levels 0.0 / 0.2 / 0.4
+Solvers compared       : algos/brute_force.py, algos/dp.py, algos/branch_bound.py
+Three-way agreement    : 50/50 cases with identical optimal total overlap
+Trusted reference      : 33 cases (n <= 8) also matched contract.trusted_optimal_solve
+B&B cheaper than BF    : 50/50 cases (fewer nodes explored than n!)
+Max nodes - BF         : 3628800
+Max nodes - DP states  : 5120
+Max nodes - B&B        : 55
+
+Per-case records, including per-solver node counts, are in
+results\exact_agreement_50cases.csv.
+
+RESULT: ALL CHECKS PASSED
