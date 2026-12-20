@@ -161,6 +161,14 @@ def _handle_run(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def initial_data() -> dict[str, Any]:
+    algorithms = [
+        {"name": entry["name"], "label": entry["label"], "is_demo": entry["is_demo"]}
+        for entry in registry.get_algorithms()
+    ]
+    return {"samples": _discover_samples(), "algorithms": algorithms, "benchmarks": _load_benchmarks()}
+
+
 class FileForgeHandler(BaseHTTPRequestHandler):
     """Serves the compiled React+Three.js frontend and JSON API endpoints."""
 
@@ -193,17 +201,7 @@ class FileForgeHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         path = self.path.split("?", 1)[0]
         if path == "/api/init":
-            algos = [
-                {"name": a["name"], "label": a["label"], "is_demo": a["is_demo"]}
-                for a in registry.get_algorithms()
-            ]
-            self._send_json(
-                {
-                    "samples": _discover_samples(),
-                    "algorithms": algos,
-                    "benchmarks": _load_benchmarks(),
-                }
-            )
+            self._send_json(initial_data())
             return
 
         if path == "/api/benchmarks":

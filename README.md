@@ -138,6 +138,10 @@ python -m web.server
 
 Open [File Forge](http://127.0.0.1:8000/). The site exposes the five solvers, graph, replay, comparison, downloads, experiments, and complexity table. Run `python -m streamlit run dashboard/app.py` for the legacy dashboard.
 
+### Deploy to Vercel
+
+Import the repository with the project root set to the repository root. The root `vercel.json` builds the Vite frontend and loads `web.vercel_app:app` as the Python WSGI service. Requests under `/api/` go to Python and all other requests go to the frontend. Leave the build and output settings to the service configuration.
+
 ### Reproduce the Sprint 3 evidence
 
 ```bash
