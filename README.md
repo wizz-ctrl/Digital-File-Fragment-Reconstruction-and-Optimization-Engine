@@ -34,29 +34,12 @@ This problem reduces to finding a **Maximum-Weight Hamiltonian Path** in a direc
 
 ## Project Status
 
-Current sprint status is tracked in [PROGRESS.md](PROGRESS.md):
+The core engine and all five algorithms are implemented. The final React dashboard supports file reconstruction, directed graph and matrix views, step replay, and side-by-side comparisons. Benchmarks includes experiment charts and the theory table.
 
-- **Implemented (Sprint 1 — Shared Starter Pack & Core/Greedy Engine):**
-  - `contract.py` — Shared constants, overlap/accuracy/merge helpers, `run_algo` instrumentation wrapper, fake instance/result generators, and `trusted_optimal_solve` (exhaustive exact reference up to 8 fragments).
-  - `registry.py` — Dynamic core and algorithm loader with automatic `(demo)` stand-in fallbacks for unimplemented modules.
-  - `core/fragmenter.py` — Seeded overlapping file fragmenter with exact `true_order` inverse-permutation tracking.
-  - `core/overlap.py` — Exact $O(n^2 \cdot L)$ directed suffix-prefix overlap matrix builder (`MIN_OVERLAP = 8`).
-  - `algos/greedy.py` — Global Greedy reconstruction with Union-Find cycle prevention.
-  - `tests/test_sprint1.py` — Unit and end-to-end tests verifying 5- and 10-fragment reconstruction, overlap matrix correctness, disconnected chains, noise tolerance, and registry behavior.
-- - **Implemented (Adeenah's deliverables):**
-  - `dashboard/app.py` , Streamlit dashboard with synthetic instance generation, file upload, algorithm execution, performance graphs, comparison table, and overlap matrix.
-  - `report/00_main.md` , Main project report.
-  - `report/04_dashboard.md` , Dashboard implementation and documentation.
-  - `Adeenah_Project_Presentation.pptx` , Project presentation slides.
-- **Still Planned:**
-  - Exact algorithms: `algos/brute_force.py`, `algos/dp.py` (Held-Karp), `algos/branch_bound.py`.
-  - Graph-Based heuristic (`algos/graph_based.py`: nearest-neighbor walk + 2-opt segment reversal).
-  - Multi-seed benchmark runner (`core/benchmark.py` -> `results/results.csv`).
-  - Sample varied datasets (`data/`).
-
-> **Note:** Until teammate modules are merged, `registry.py` automatically supplies stand-in implementations labeled `(demo)` so independent development and testing never block.
-
----
+- [Sprint 3 benchmark data](results/sprint3.csv) records the three sweeps and their run statuses.
+- [Exact-solver verification](results/exact-verification.csv) records 50 seeded cases.
+- [Final report](report/00_main.md) and [demo guide](report/05_demo.md) describe the evidence and presentation workflow.
+- [Final presentation](File_Forge_Final.pptx) is the nine-slide deck.
 
 ## Repository Architecture & File Ownership
 
@@ -144,13 +127,27 @@ All algorithms are executed through `contract.run_algo(solve_fn, fragments, W, t
 - Python **3.10+** (verified on Python 3.13)
 
 ### Installation
-Install the full project dependencies (core + planned dashboard/visualization stack):
+From the repository root, install the Python 3.10+ dependencies and build the React site with Node.js 18 or newer:
 
 ```bash
-pip install streamlit pandas networkx matplotlib plotly
+python -m pip install -r requirements.txt
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m web.server
 ```
 
-*(Note: The Sprint 1 core engine, Greedy solver, and test suite require only the Python standard library; `pandas` is used by `contract.generate_fake_results` and upcoming benchmark/dashboard modules.)*
+Open [File Forge](http://127.0.0.1:8000/). The site exposes the five solvers, graph, replay, comparison, downloads, experiments, and complexity table. Run `python -m streamlit run dashboard/app.py` for the legacy dashboard.
+
+### Reproduce the Sprint 3 evidence
+
+```bash
+python -m core.benchmark --output results/sprint3.csv
+python report/build_experiment_figures.py
+python -m tests.verify_exact_50
+python -m unittest discover -s tests
+```
+
+The benchmark uses three seeds and a 15-second limit per isolated exact solver by default. Runtimes and memory measurements depend on the machine. See the [final report](report/00_main.md) and [five-minute demo and viva guide](report/05_demo.md).
 
 ### Quick Usage Example (Python)
 

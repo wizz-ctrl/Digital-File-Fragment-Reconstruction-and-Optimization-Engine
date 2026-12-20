@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+import argparse
 import multiprocessing
 import queue as queue_mod
 import random
@@ -257,6 +258,9 @@ def run_benchmark_suite(
     rows: list[dict[str, Any]] = []
 
     for n in fragment_counts:
+        algorithms = None
+        if n > 9:
+            algorithms = [entry for entry in registry.get_algorithms() if entry["name"] != "Brute Force"]
         for seed in seeds:
             rows.extend(
                 benchmark_instance(
@@ -266,6 +270,7 @@ def run_benchmark_suite(
                     seed=int(seed),
                     experiment="fragment_count",
                     timeout_sec=timeout_sec,
+                    algorithms=algorithms,
                 )
             )
 
@@ -335,5 +340,16 @@ def run_benchmark_suite(
 
 
 if __name__ == "__main__":
-    df = run_benchmark_suite()
-    print(f"Saved {len(df)} benchmark rows to {ROOT_DIR / 'results' / 'results.csv'}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT_DIR / "results" / "results.csv")
+    parser.add_argument("--timeout", type=float, default=15.0, help="Seconds per isolated exact solver")
+    args = parser.parse_args()
+    df = run_benchmark_suite(
+        output_csv=args.output,
+        fragment_counts=(5, 7, 9, 12, 15, 18, 25, 50, 100),
+        file_sizes=(10 * 1024, 100 * 1024, 1024 * 1024),
+        overlap_sizes=(4, 8, 16, 32),
+        overlap_fragment_count=8,
+        timeout_sec=args.timeout,
+    )
+    print(f"Saved {len(df)} benchmark rows to {args.output}")

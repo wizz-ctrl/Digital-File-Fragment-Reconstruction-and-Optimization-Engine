@@ -1,0 +1,17 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+.guide-deps/
+venv/
+
+# Node.js dependencies (reinstall anytime via `npm install` in frontend/)
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db

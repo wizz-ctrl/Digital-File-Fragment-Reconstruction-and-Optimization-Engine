@@ -2,6 +2,14 @@
 
 ## Purpose
 
+The final interface is File Forge, a React frontend served by `python -m web.server`. The Streamlit dashboard is available as a legacy entry point. Both use the same Python solvers.
+
+## Final File Forge workflow
+
+Select an upload, a repository sample, or synthetic fragments. Set the fragment count, overlap, seed, and optional noise. After a run, inspect the labeled strips, graph, heatmap, and metrics. Use the graph filter to hide small overlaps. Replay Greedy's accepted joins or the order returned by another solver. Compare two reconstructed orders and export files or CSV data from the results table.
+
+The Benchmarks section reads the Sprint 3 CSV and offers fragment-count, file-size, and overlap-size sweeps. The Complexity view covers the matching stage and all five solvers. Large exact runs have a 15-second time limit per solver and report timeouts alongside any completed results.
+
 The dashboard is the interactive experiment interface for the Digital File Fragment Reconstruction and Optimization Engine. It connects the shared registry and execution contract to a visual interface, so users can run available solvers on a common instance and inspect their outputs.
 
 ## User workflow

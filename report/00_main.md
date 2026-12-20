@@ -81,4 +81,14 @@ The interface explicitly identifies demo stand-ins. This prevents placeholder ou
 
 This project provides a shared framework for studying the trade-off between solution quality and computational cost in digital fragment reconstruction. The common overlap matrix, solver contract, and measurement wrapper make algorithm comparisons consistent. The dashboard turns these measurements into an inspectable experiment, while the report explains the underlying optimization problem and the meaning of the evaluation metrics.
 
-Final empirical conclusions should be added only after all team-owned algorithm modules and the benchmark runner have been merged and the experiments have been executed. No performance ranking is asserted in this report without measured results.
+The three exact solvers agreed on all 50 seeded verification cases. Both heuristics finished at 100 fragments and matched the optimal overlap wherever a comparable DP run completed in the controlled sweeps. With 4 planted bytes, mean position accuracy fell to 5% because the matcher recognized no edges. These results describe the chosen inputs and time limit.
+
+## 9. Final experiment and verification evidence
+
+- [Core engine, Greedy, Graph-Based, and experiment protocol](01_core_greedy_graph.md)
+- [Exact solver designs and correctness](02_exact_algorithms.md)
+- [Complexity, measured scaling, and trade-offs](03_complexity.md)
+- [Dashboard and interpretation](04_dashboard.md)
+- [Demo and viva](05_demo.md)
+- [Measured results, charts, and gap analysis](06_results.md)
+- [Per-trial benchmark CSV](../results/sprint3.csv) and [50-case exact-solver agreement](../results/exact-verification.csv)
